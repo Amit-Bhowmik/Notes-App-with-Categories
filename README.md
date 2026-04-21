@@ -10,9 +10,9 @@ A simple full-stack Notes App built with HTML, CSS, JavaScript, Node.js, Express
 - Save notes in MySQL database
 
 ## Project Structure
-- `public/index.html` - frontend UI
-- `public/style.css` - styling
-- `public/script.js` - frontend logic
+- `frontend/index.html` - frontend UI
+- `frontend/style.css` - styling
+- `frontend/script.js` - frontend logic
 - `server.js` - Express server and API
 - `sql/schema.sql` - MySQL table setup
 
