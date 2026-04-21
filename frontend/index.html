@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes App with Categories</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <h1>Notes App with Categories</h1>
+        <p class="subtext">Create, edit, delete, and organize your notes by category.</p>
+      </div>
+      <div class="status-card">
+        <span class="dot"></span>
+        <span id="connectionStatus">Checking database connection...</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel form-panel">
+        <h2 id="formTitle">Add New Note</h2>
+        <form id="noteForm">
+          <input type="hidden" id="noteId" />
+          <label>
+            Title
+            <input type="text" id="title" placeholder="Enter note title" required />
+          </label>
+
+          <label>
+            Category
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Ideas">Ideas</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Content
+            <textarea id="content" rows="5" placeholder="Write your note here..." required></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn" id="submitBtn">Save Note</button>
+            <button type="button" class="ghost-btn" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Your Notes</h2>
+          <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Ideas">Ideas</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div id="notesContainer" class="notes-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="noteTemplate">
+    <article class="note-card">
+      <div class="note-top">
+        <span class="badge"></span>
+        <div class="note-actions">
+          <button class="icon-btn edit-btn" title="Edit note">Edit</button>
+          <button class="icon-btn delete-btn" title="Delete note">Delete</button>
+        </div>
+      </div>
+      <h3 class="note-title"></h3>
+      <p class="note-content"></p>
+      <div class="note-meta">
+        <span class="created-at"></span>
+        <span class="updated-at"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
